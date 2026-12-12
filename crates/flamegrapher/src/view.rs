@@ -249,11 +249,11 @@ impl Viewer {
                 fill = fill.gamma_multiply(if dark { 0.45 } else { 0.55 });
             }
             painter.rect_filled(r, 2.0, fill);
-            if let Some(hp) = hover_pos {
-                if r.contains(hp) {
-                    hovered = Some(i);
-                    painter.rect_stroke(r, 2.0, Stroke::new(1.0, Color32::BLACK), egui::StrokeKind::Inside);
-                }
+            if let Some(hp) = hover_pos
+                && r.contains(hp)
+            {
+                hovered = Some(i);
+                painter.rect_stroke(r, 2.0, Stroke::new(1.0, Color32::BLACK), egui::StrokeKind::Inside);
             }
             if pw > 30.0 {
                 let label = layout::fit_label(p.name(i), f64::from(pw), 6.6);

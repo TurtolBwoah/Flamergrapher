@@ -62,9 +62,9 @@ pub fn render(p: &Profile, o: &Options) -> String {
             color::frame(p.name(i), p.category_name(n.category))
         };
         let label = layout::fit_label(p.name(i), pw, 7.0);
-        let _ = write!(
+        let _ = writeln!(
             frames,
-            "<g><rect x=\"{px:.1}\" y=\"{y}\" width=\"{:.1}\" height=\"16\" rx=\"2\" fill=\"{}\"/><text x=\"{:.1}\" y=\"{}\">{}</text></g>\n",
+            "<g><rect x=\"{px:.1}\" y=\"{y}\" width=\"{:.1}\" height=\"16\" rx=\"2\" fill=\"{}\"/><text x=\"{:.1}\" y=\"{}\">{}</text></g>",
             (pw - 1.0).max(0.0),
             fill.css(),
             px + 3.0,
