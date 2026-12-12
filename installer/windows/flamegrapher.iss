@@ -1,9 +1,9 @@
 ; Flamegrapher installer (Inno Setup 6).
-; Build: iscc /DAppVersion=0.1.0 /DBinDir=..\..\target\release installer\windows\flamegrapher.iss
+; Build: iscc /DAppVersion=0.2.0 /DBinDir=..\..\target\release installer\windows\flamegrapher.iss
 ; Silent per-user install: flamegrapher-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /CURRENTUSER
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 #ifndef BinDir
   #define BinDir "..\..\target\release"

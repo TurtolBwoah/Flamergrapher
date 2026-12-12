@@ -668,14 +668,14 @@ checksum = "5905ec755cc8386d7928353e4d356d2be3e89e81e5ca01fe630a1ca4d08dc175"
 
 [[package]]
 name = "flamegraph-format"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ruzstd",
 ]
 
 [[package]]
 name = "flamegrapher"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ab_glyph",
  "eframe",
