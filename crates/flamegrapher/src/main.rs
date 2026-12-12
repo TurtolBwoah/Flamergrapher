@@ -7,6 +7,8 @@ mod color;
 mod export;
 mod import;
 mod layout;
+mod settings;
+mod theme;
 mod transform;
 mod view;
 
