@@ -14,8 +14,8 @@ A fast, small flame graph viewer and converter built around the compact `.flameg
 
 | Platform | |
 |---|---|
-| Windows | Run `flamegrapher-setup.exe` from the [latest release](https://github.com/TurtolBwoah/flamegrapher/releases/latest), or `powershell -c "irm https://raw.githubusercontent.com/TurtolBwoah/flamegrapher/main/scripts/install.ps1 \| iex"` |
-| macOS | `Flamegrapher.dmg`, or `curl -fsSL https://raw.githubusercontent.com/TurtolBwoah/flamegrapher/main/scripts/install.sh \| sh` |
+| Windows | Run `flamegrapher-setup.exe` from the [latest release](https://github.com/TurtolBwoah/Flamergrapher/releases/latest), or `powershell -c "irm https://raw.githubusercontent.com/TurtolBwoah/Flamergrapher/main/scripts/install.ps1 \| iex"` |
+| macOS | `Flamegrapher.dmg`, or `curl -fsSL https://raw.githubusercontent.com/TurtolBwoah/Flamergrapher/main/scripts/install.sh \| sh` |
 | Linux | `.deb` / AppImage, or the same `install.sh` one-liner |
 
 Every installer puts `flamegrapher` on your PATH and makes double-clicking a `.flamegraph` file open it.

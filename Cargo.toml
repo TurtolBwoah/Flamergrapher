@@ -6,7 +6,7 @@ members = ["crates/flamegraph-format", "crates/flamegrapher"]
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/TurtolBwoah/flamegrapher"
+repository = "https://github.com/TurtolBwoah/Flamergrapher"
 
 [profile.release]
 opt-level = "z"

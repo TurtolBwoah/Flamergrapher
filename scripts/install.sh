@@ -1,9 +1,9 @@
 #!/bin/sh
 # Installs the latest Flamegrapher release for this user.
-#   curl -fsSL https://raw.githubusercontent.com/TurtolBwoah/flamegrapher/main/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/TurtolBwoah/Flamergrapher/main/scripts/install.sh | sh
 # Env: FLAMEGRAPHER_VERSION=v0.1.0 (default: latest), FLAMEGRAPHER_BIN_DIR (default: ~/.local/bin)
 set -eu
-REPO=TurtolBwoah/flamegrapher
+REPO=TurtolBwoah/Flamergrapher
 VERSION=${FLAMEGRAPHER_VERSION:-latest}
 BIN_DIR=${FLAMEGRAPHER_BIN_DIR:-$HOME/.local/bin}
 if [ "$VERSION" = latest ]; then BASE="https://github.com/$REPO/releases/latest/download"; else BASE="https://github.com/$REPO/releases/download/$VERSION"; fi

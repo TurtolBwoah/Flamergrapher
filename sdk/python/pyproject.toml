@@ -15,7 +15,7 @@ dependencies = []
 zstd = ["zstandard>=0.22; python_version < '3.14'"]
 
 [project.urls]
-Homepage = "https://github.com/TurtolBwoah/flamegrapher"
+Homepage = "https://github.com/TurtolBwoah/Flamergrapher"
 
 [tool.setuptools.packages.find]
 where = ["src"]

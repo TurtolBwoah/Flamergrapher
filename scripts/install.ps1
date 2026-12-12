@@ -1,8 +1,8 @@
 # Installs the latest Flamegrapher release for this user (PATH + .flamegraph association).
-#   powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/TurtolBwoah/flamegrapher/main/scripts/install.ps1 | iex"
+#   powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/TurtolBwoah/Flamergrapher/main/scripts/install.ps1 | iex"
 # Env: FLAMEGRAPHER_VERSION=v0.1.0 (default: latest)
 $ErrorActionPreference = 'Stop'
-$repo = 'TurtolBwoah/flamegrapher'
+$repo = 'TurtolBwoah/Flamergrapher'
 $version = if ($env:FLAMEGRAPHER_VERSION) { $env:FLAMEGRAPHER_VERSION } else { 'latest' }
 $base = if ($version -eq 'latest') { "https://github.com/$repo/releases/latest/download" } else { "https://github.com/$repo/releases/download/$version" }
 $setup = Join-Path $env:TEMP 'flamegrapher-setup.exe'

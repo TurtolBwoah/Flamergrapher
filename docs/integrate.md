@@ -81,5 +81,5 @@ Write the JSON twin (see [format.md](format.md)) and run `flamegrapher import js
 
 A tool can check `flamegrapher --version` and, when it is missing, run the installer for the user:
 
-- Windows: `powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/TurtolBwoah/flamegrapher/main/scripts/install.ps1 | iex"`
-- macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/TurtolBwoah/flamegrapher/main/scripts/install.sh | sh`
+- Windows: `powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/TurtolBwoah/Flamergrapher/main/scripts/install.ps1 | iex"`
+- macOS / Linux: `curl -fsSL https://raw.githubusercontent.com/TurtolBwoah/Flamergrapher/main/scripts/install.sh | sh`

@@ -7,7 +7,7 @@
   "main": "index.js",
   "types": "index.d.ts",
   "files": ["index.js", "index.d.ts"],
-  "repository": "github:TurtolBwoah/flamegrapher",
+  "repository": "github:TurtolBwoah/Flamergrapher",
   "scripts": { "test": "node --test" },
   "engines": { "node": ">=18" }
 }

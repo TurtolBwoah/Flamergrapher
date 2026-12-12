@@ -33,7 +33,7 @@ Section: devel
 Priority: optional
 Architecture: $ARCH
 Maintainer: Flamegrapher contributors <noreply@users.noreply.github.com>
-Homepage: https://github.com/TurtolBwoah/flamegrapher
+Homepage: https://github.com/TurtolBwoah/Flamergrapher
 Depends: libc6, libgl1, libxkbcommon0
 Description: Fast flame graph viewer and converter
  Opens .flamegraph files in an interactive window and converts them to
