@@ -1,0 +1,10 @@
+[package]
+name = "flamegraph-format"
+description = "Reader and writer for the compact .flamegraph file format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ruzstd = "0.9"
