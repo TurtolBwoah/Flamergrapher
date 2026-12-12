@@ -25,6 +25,9 @@
 #if defined(FLAMEGRAPHER_IMPLEMENTATION) && defined(_WIN32) && !defined(_CRT_SECURE_NO_WARNINGS)
 #define _CRT_SECURE_NO_WARNINGS /* fopen in fg_write_file */
 #endif
+#if defined(FLAMEGRAPHER_IMPLEMENTATION) && !defined(_WIN32) && !defined(_POSIX_C_SOURCE)
+#define _POSIX_C_SOURCE 199309L /* clock_gettime under strict -std=c89/c99 */
+#endif
 #ifndef FLAMEGRAPHER_H
 #define FLAMEGRAPHER_H
 
@@ -76,14 +79,7 @@ int fg_write_file(fg_writer *w, const char *path);
 #ifdef FG_USE_ZSTD
 #include <zstd.h>
 #endif
-#if defined(_WIN32)
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <windows.h>
-#else
-#include <time.h>
-#endif
+#include <time.h> /* no <windows.h>: its min/max macros would leak into the including file */
 
 #ifdef __cplusplus
 extern "C" {
@@ -276,10 +272,9 @@ void fg_set_category(fg_writer *w, uint32_t node, uint32_t category) { w->nodes[
 
 static uint64_t fg__now_ns(void) {
 #if defined(_WIN32)
-    LARGE_INTEGER f, c;
-    QueryPerformanceFrequency(&f);
-    QueryPerformanceCounter(&c);
-    return (uint64_t)((double)c.QuadPart * 1e9 / (double)f.QuadPart);
+    struct timespec ts; /* UCRT: 100 ns resolution */
+    timespec_get(&ts, TIME_UTC);
+    return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
 #else
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
