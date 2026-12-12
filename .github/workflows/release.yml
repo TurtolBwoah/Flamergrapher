@@ -35,7 +35,7 @@ jobs:
           cargo build --release --target aarch64-apple-darwin
           cargo build --release --target x86_64-apple-darwin
           lipo -create -output flamegrapher target/aarch64-apple-darwin/release/flamegrapher target/x86_64-apple-darwin/release/flamegrapher
-          installer/macos/package.sh ./flamegrapher "${GITHUB_REF_NAME#v}"
+          bash installer/macos/package.sh ./flamegrapher "${GITHUB_REF_NAME#v}"
       - uses: actions/upload-artifact@v4
         with:
           name: macos
@@ -43,6 +43,7 @@ jobs:
 
   linux:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { runner: ubuntu-22.04, arch: amd64 }
@@ -54,7 +55,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libgl1-mesa-dev libwayland-dev libx11-dev libfuse2
       - run: |
           cargo build --release
-          installer/linux/package.sh target/release/flamegrapher "${GITHUB_REF_NAME#v}" ${{ matrix.arch }}
+          bash installer/linux/package.sh target/release/flamegrapher "${GITHUB_REF_NAME#v}" ${{ matrix.arch }}
       - uses: actions/upload-artifact@v4
         with:
           name: linux-${{ matrix.arch }}
