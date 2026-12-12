@@ -7,6 +7,7 @@ mod color;
 mod export;
 mod import;
 mod layout;
+mod transform;
 mod view;
 
 use std::path::{Path, PathBuf};

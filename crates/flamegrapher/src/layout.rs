@@ -17,6 +17,26 @@ pub fn offsets(p: &Profile, before: bool) -> Vec<u64> {
     x
 }
 
+/// Like [`offsets`], but siblings are laid out alphabetically (as in classic
+/// flamegraph.pl) instead of widest first.
+pub fn offsets_by_name(p: &Profile, before: bool) -> Vec<u64> {
+    let w = |i: usize| if before { p.nodes[i].before_time } else { p.nodes[i].time };
+    let mut x = vec![0u64; p.nodes.len()];
+    for i in 0..p.nodes.len() {
+        let mut kids: Vec<usize> = p.children(i).collect();
+        if kids.is_empty() {
+            continue;
+        }
+        kids.sort_by(|&a, &b| p.name(a).cmp(p.name(b)));
+        let mut at = x[i];
+        for k in kids {
+            x[k] = at;
+            at += w(k);
+        }
+    }
+    x
+}
+
 /// Nodes at least `min_px` wide when the root spans `width_px`, in pre-order.
 /// Subtrees under the threshold are skipped whole.
 pub fn visible(p: &Profile, width_px: f64, min_px: f64) -> Vec<usize> {
