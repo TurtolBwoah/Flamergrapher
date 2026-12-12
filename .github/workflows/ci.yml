@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Linux GUI build deps
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libgl1-mesa-dev libwayland-dev libx11-dev
+      - run: cargo test --workspace
+      - run: cargo build --release
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Python SDK
+        shell: bash
+        run: |
+          BIN=target/release/flamegrapher; [ "$RUNNER_OS" = Windows ] && BIN=$BIN.exe
+          FLAMEGRAPHER=$PWD/$BIN python -m unittest discover -s sdk/python/tests -v
+      - name: C SDK
+        shell: bash
+        run: |
+          BIN=target/release/flamegrapher; [ "$RUNNER_OS" = Windows ] && BIN=$BIN.exe
+          cc -std=c89 -Wall -Wextra -o c_example sdk/c/example.c 2>/dev/null || clang -std=c89 -Wall -o c_example.exe sdk/c/example.c
+          ./c_example* out.flamegraph
+          $BIN info out.flamegraph | tee info.txt
+          grep -q "C SDK example" info.txt
+      - name: Exports
+        shell: bash
+        run: |
+          BIN=target/release/flamegrapher; [ "$RUNNER_OS" = Windows ] && BIN=$BIN.exe
+          for f in svg html png json; do $BIN convert out.flamegraph $f; done
+          $BIN import json out.json -o rt.flamegraph && $BIN info rt.flamegraph
+      - name: Binary size
+        shell: bash
+        run: ls -l target/release/flamegrapher*
