@@ -143,11 +143,21 @@ fn parse_time_trace(text: &str) -> Option<TimeTrace> {
     let mut t = TimeTrace { total_us: 0, backend_us: 0, includes: Vec::new() };
     let mut sources: Vec<(u64, u64, String)> = Vec::new();
     let mut any = false;
+    // Newer Clang writes "Source" as async begin/end pairs ("b"/"e", details on
+    // the begin) instead of complete "X" events: (ts, is_end, id, detail).
+    let mut async_src: Vec<(u64, bool, String, Option<String>)> = Vec::new();
     for e in v.get("traceEvents")?.as_array()? {
-        if e.get("ph").and_then(Value::as_str) != Some("X") {
+        let ph = e.get("ph").and_then(Value::as_str).unwrap_or("");
+        let name = e.get("name").and_then(Value::as_str).unwrap_or("");
+        if (ph == "b" || ph == "e") && name == "Source" {
+            let id = e.get("id").map(Value::to_string).unwrap_or_default();
+            let detail = e.pointer("/args/detail").and_then(Value::as_str).filter(|d| !d.is_empty()).map(normalize);
+            async_src.push((num(e, "ts").unwrap_or(0.0) as u64, ph == "e", id, detail));
             continue;
         }
-        let name = e.get("name").and_then(Value::as_str).unwrap_or("");
+        if ph != "X" {
+            continue;
+        }
         let dur = num(e, "dur").unwrap_or(0.0) as u64;
         match name {
             "ExecuteCompiler" => {
@@ -165,6 +175,16 @@ fn parse_time_trace(text: &str) -> Option<TimeTrace> {
     }
     if !any {
         return None;
+    }
+    // Pair async begins and ends per id, in time order (an end before a begin at the same time).
+    async_src.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)));
+    let mut begun: std::collections::HashMap<String, Vec<(u64, Option<String>)>> = std::collections::HashMap::new();
+    for (ts, is_end, id, detail) in async_src {
+        if !is_end {
+            begun.entry(id).or_default().push((ts, detail));
+        } else if let Some((start, Some(path))) = begun.get_mut(&id).and_then(Vec::pop) {
+            sources.push((start, ts.saturating_sub(start), path));
+        }
     }
     // Nest by time: an include is inside the one open when it started.
     sources.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)));
@@ -220,5 +240,31 @@ mod tests {
         assert_eq!(normalize("/usr/lib/llvm-18/bin/../include/c++/v1/span"), "/usr/lib/llvm-18/include/c++/v1/span");
         assert_eq!(header_label("/usr/lib/llvm-18/include/c++/v1/span"), "c++/v1/span");
         assert_eq!(header_label("src/cli/cli.hpp"), "src/cli/cli.hpp");
+    }
+
+    #[test]
+    fn time_trace_complete_and_async_sources() {
+        // Clang 18: complete events.
+        let x = r#"{"traceEvents":[
+            {"ph":"X","ts":10,"dur":9000,"name":"ExecuteCompiler"},
+            {"ph":"X","ts":8000,"dur":500,"name":"Backend"},
+            {"ph":"X","ts":100,"dur":5000,"name":"Source","args":{"detail":"/usr/include/vector"}},
+            {"ph":"X","ts":200,"dur":3000,"name":"Source","args":{"detail":"/usr/include/bits/a.h"}}]}"#;
+        // Clang 20+: async begin/end pairs sharing one id, details on the begin.
+        let be = r#"{"traceEvents":[
+            {"ph":"X","ts":10,"dur":9000,"name":"ExecuteCompiler"},
+            {"ph":"b","id":0,"ts":100,"name":"Source","args":{"detail":"C:\\VC\\include\\vector"}},
+            {"ph":"b","id":0,"ts":200,"name":"Source","args":{"detail":"C:\\VC\\include\\xmemory"}},
+            {"ph":"e","id":0,"ts":3200,"name":"Source"},
+            {"ph":"e","id":0,"ts":5100,"name":"Source"},
+            {"ph":"b","id":0,"ts":5100,"name":"Source","args":{"detail":"src/a.h"}},
+            {"ph":"e","id":0,"ts":5600,"name":"Source"}]}"#;
+        let a = parse_time_trace(x).unwrap();
+        assert_eq!(a.backend_us, 500);
+        assert_eq!(a.includes.len(), 2);
+        assert_eq!((a.includes[1].us, a.includes[1].parent), (3000, Some(0)));
+        let b = parse_time_trace(be).unwrap();
+        let got: Vec<_> = b.includes.iter().map(|i| (i.path.as_str(), i.us, i.parent)).collect();
+        assert_eq!(got, [("C:/VC/include/vector", 5000, None), ("C:/VC/include/xmemory", 3000, Some(0)), ("src/a.h", 500, None)]);
     }
 }
