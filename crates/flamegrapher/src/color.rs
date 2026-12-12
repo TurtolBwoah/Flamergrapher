@@ -12,7 +12,6 @@ impl Rgb {
 }
 
 pub const ROOT: Rgb = Rgb(240, 72, 60);
-pub const SEARCH: Rgb = Rgb(230, 0, 230);
 
 fn fnv(name: &str) -> u32 {
     let mut h: u32 = 2_166_136_261;

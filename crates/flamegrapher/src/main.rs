@@ -5,6 +5,7 @@
 
 mod color;
 mod export;
+mod graph;
 mod import;
 mod layout;
 mod settings;
@@ -21,6 +22,7 @@ use flamegraph_format::{decode, diff, encode, Profile};
 const USAGE: &str = "flamegrapher — fast flame graph viewer and converter
 
 Usage:
+  flamegrapher                              open the window (start screen and settings)
   flamegrapher <file>                       open a flame graph in a window
   flamegrapher open <file>                  same
   flamegrapher convert <file> <svg|html|png|json|flamegraph> [-o <out>] [--width <px>] [--min-width <px>]
@@ -52,8 +54,8 @@ fn main() -> ExitCode {
 fn run(args: Vec<String>, start: Instant) -> Result<(), String> {
     let mut a = Args::new(args);
     let Some(cmd) = a.positional() else {
-        print!("{USAGE}");
-        return Ok(());
+        a.done()?;
+        return view::run(None, view::Options { bench_startup: None });
     };
     match cmd.as_str() {
         "-h" | "--help" | "help" => {
@@ -87,7 +89,7 @@ fn run(args: Vec<String>, start: Instant) -> Result<(), String> {
             let d = diff(&load(Path::new(&before))?, &load(Path::new(&after))?);
             match out {
                 Some(o) => write_out(Path::new(&o), &encode(&d)),
-                None => view::run(d, view::Options { bench_startup: None }),
+                None => view::run(Some(view::Opened { profile: d, path: None }), view::Options { bench_startup: None }),
             }
         }
         file if !file.starts_with('-') => open(file, &mut a, start),
@@ -102,7 +104,8 @@ fn open(file: &str, a: &mut Args, start: Instant) -> Result<(), String> {
     if bench {
         println!("loaded {} frames in {:.1} ms", p.nodes.len(), start.elapsed().as_secs_f64() * 1000.0);
     }
-    view::run(p, view::Options { bench_startup: bench.then_some(start) })
+    let opened = view::Opened { profile: p, path: Some(PathBuf::from(file)) };
+    view::run(Some(opened), view::Options { bench_startup: bench.then_some(start) })
 }
 
 fn convert(a: &mut Args) -> Result<(), String> {
@@ -146,7 +149,7 @@ fn import_cmd(a: &mut Args) -> Result<(), String> {
 }
 
 /// Reads a .flamegraph, or imports anything else by guessing its kind.
-fn load(path: &Path) -> Result<Profile, String> {
+pub(crate) fn load(path: &Path) -> Result<Profile, String> {
     let bytes = std::fs::read(path).map_err(|e| format!("cannot read {}: {e}", path.display()))?;
     if bytes.starts_with(b"FLMG") {
         return decode(&bytes).map_err(|e| format!("{}: {e}", path.display()));
