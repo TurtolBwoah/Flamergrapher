@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-flamegraph">
+    <comment>Flame graph</comment>
+    <magic priority="60"><match type="string" offset="0" value="FLMG"/></magic>
+    <glob pattern="*.flamegraph"/>
+    <icon name="flamegrapher"/>
+  </mime-type>
+</mime-info>

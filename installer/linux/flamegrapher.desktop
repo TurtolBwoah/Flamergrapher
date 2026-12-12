@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Flamegrapher
+GenericName=Flame graph viewer
+Comment=View .flamegraph profiles
+Exec=flamegrapher open %f
+Icon=flamegrapher
+Terminal=false
+Categories=Development;Profiling;
+MimeType=application/x-flamegraph;
+StartupWMClass=flamegrapher
