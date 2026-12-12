@@ -3,3 +3,6 @@ target/
 *.pyc
 __pycache__/
 /dist/
+bin/
+obj/
+node_modules/

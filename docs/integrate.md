@@ -52,6 +52,23 @@ p.write("script.flamegraph")
 
 `python -m flamegrapher_sdk script.py` profiles a script.
 
+## JavaScript / TypeScript
+
+```js
+import { Profile } from 'flamegrapher-sdk';
+const prof = new Profile('Bundle');
+await prof.span('build', async () => { /* ... */ });
+await prof.write('bundle.flamegraph');
+```
+
+## C# / .NET
+
+```csharp
+var prof = new Flamegrapher.Profile("Import job");
+using (prof.Span("load")) { /* ... */ }
+prof.Write("import.flamegraph");
+```
+
 ## Rust
 
 Use the `flamegraph-format` crate: `Builder::new(title)`, `add_stack`, `child`, `add_time`, `finish()`, then `encode(&profile)`.

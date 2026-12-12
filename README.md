@@ -8,7 +8,7 @@ A fast, small flame graph viewer and converter built around the compact `.flameg
 - **Converts** to SVG, a single-file interactive HTML page, PNG and JSON.
 - **Diffs** two runs: `flamegrapher diff before.flamegraph after.flamegraph`.
 - **Imports** build traces (Chrome trace + Clang `-ftime-trace`), Chrome/Perfetto JSON, collapsed stacks (perf, inferno, py-spy), speedscope and `.cpuprofile`.
-- **SDKs** for C (single header) and Python, so your own tools can write `.flamegraph` directly.
+- **SDKs** for C (single header), Python, JavaScript/TypeScript, C# and Rust, so your own tools can write `.flamegraph` directly.
 
 ## Install
 

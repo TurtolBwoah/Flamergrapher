@@ -36,6 +36,20 @@ jobs:
           ./c_example* out.flamegraph
           $BIN info out.flamegraph | tee info.txt
           grep -q "C SDK example" info.txt
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: JS SDK
+        shell: bash
+        run: |
+          BIN=target/release/flamegrapher; [ "$RUNNER_OS" = Windows ] && BIN=$BIN.exe
+          cd sdk/js && FLAMEGRAPHER=$GITHUB_WORKSPACE/$BIN node --test
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - name: C# SDK
+        shell: bash
+        run: |
+          BIN=target/release/flamegrapher; [ "$RUNNER_OS" = Windows ] && BIN=$BIN.exe
+          FLAMEGRAPHER=$GITHUB_WORKSPACE/$BIN dotnet run --project sdk/dotnet/Flamegrapher.Tests
       - name: Exports
         shell: bash
         run: |

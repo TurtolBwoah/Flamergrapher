@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <PackageId>Flamegrapher.Sdk</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Write .flamegraph files (for the Flamegrapher viewer) from .NET</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/TurtolBwoah/flamegrapher</RepositoryUrl>
+    <RootNamespace>Flamegrapher</RootNamespace>
+  </PropertyGroup>
+</Project>
