@@ -21,3 +21,13 @@
 **Diff profile**: a profile made by `flamegrapher diff`. Each frame also carries a **before** time and step count. Widths use the after values.
 
 **Focus**: the frame the viewer is zoomed into. Its ancestors are drawn full width and faded, its subtree fills the view.
+
+**Selection**: the frame picked by a click or the arrow keys, outlined in the viewer. Enter zooms into it.
+
+**Inverted graph** (bottom-up): a profile rebuilt so each frame's self time is charged to its stack read from the leaf down. The widest roots are where time is actually spent.
+
+**Sandwich** (callers and callees): two graphs for one function name. Callers has the function as its root and its callers above it. Callees merges everything the function calls over all its call sites. Recursive calls are counted once.
+
+**Theme**: the viewer's colours: window chrome plus a **palette**, a low and high colour for each of the five category families. Exports always use the classic palette.
+
+**Settings**: viewer preferences and custom themes, saved as `settings.json` in the user's config folder.

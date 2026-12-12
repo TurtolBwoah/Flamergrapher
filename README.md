@@ -4,7 +4,9 @@ A fast, small flame graph viewer and converter built around the compact `.flameg
 
 - **Opens instantly.** A 31,000-frame build profile parses in ~3 ms, and the window paints its first frame in ~0.2 s.
 - **Small files.** The same profile is 207 KB as `.flamegraph`, compared with 15 MB as an interactive SVG.
-- **Interactive.** Click a block to zoom into it, step back along the breadcrumbs, Ctrl+wheel to zoom, drag to pan, and Ctrl+F to search. The header shows the title, total time (work and wall clock) and step count, or the stats of the block you zoomed into.
+- **Interactive.** Click a block to zoom into it, step back along the breadcrumbs, Ctrl+wheel to zoom, drag to pan, move with the arrow keys, and Ctrl+F to search (Enter jumps between matches). Right-click a block to copy its name or stack, highlight every block with that name, or see its callers and callees.
+- **Several views.** The flame graph (or icicle, root at the top), an inverted bottom-up graph, a sortable table of functions by self and total time, and a callers/callees view for any one function.
+- **Themes.** Seven built-in themes, plus your own: duplicate one in Settings and change any colour, including the flame palette. Themes can be shared as JSON. Settings opens when the app starts (you can turn that off) and with Ctrl+,.
 - **Converts** to SVG, a single-file interactive HTML page, PNG and JSON.
 - **Diffs** two runs: `flamegrapher diff before.flamegraph after.flamegraph`.
 - **Imports** build traces (Chrome trace + Clang `-ftime-trace`), Chrome/Perfetto JSON, collapsed stacks (perf, inferno, py-spy), speedscope and `.cpuprofile`.
@@ -39,11 +41,21 @@ See [docs/cli.md](docs/cli.md) for every option and [docs/integrate.md](docs/int
 | | |
 |---|---|
 | Click | zoom into a block |
+| Right-click | callers and callees, highlight by name, copy name / stack / detail |
 | Esc / Backspace | back |
 | Home | zoom out to the root |
-| Ctrl+wheel, drag | free zoom and pan |
-| Ctrl+F | search (matches are highlighted and their time is summed) |
+| Ctrl+wheel, + / − | zoom horizontally |
+| Drag | pan |
+| Arrow keys, Enter | move the selection, zoom into it |
+| Ctrl+F, then Enter / Shift+Enter (or F3) | search, next / previous match |
+| 1 2 3 4 | flame graph, inverted, functions, callers/callees |
+| I | flip between flame and icicle |
 | D | diff files: toggle merged / side-by-side |
+| F5 | reload the file |
+| Ctrl+, | settings and themes |
+| F1 | all shortcuts |
+
+Run `flamegrapher` with no file to get a start screen with your recent files; you can also drop any supported file onto the window. File › Export saves the open profile as SVG, HTML, PNG, JSON or `.flamegraph` next to it.
 
 ## Build from source
 
